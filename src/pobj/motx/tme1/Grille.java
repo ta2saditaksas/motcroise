@@ -3,6 +3,7 @@ package pobj.motx.tme1;
 public class Grille {
 
 	private Case[][] cases ; 
+	
 	public Grille(int hauteur , int largeur) {
 		cases = new Case[hauteur][largeur] ; 
 		
@@ -17,9 +18,9 @@ public class Grille {
 		return cases[lig][col];
 	}
 	
-	//public String toString() {
-		//return GrilleLoader.serialize(this, false);//////
-	//}
+	public String toString() {
+		return GrilleLoader.serialize(this, false);
+	}
 	
 	public int nbLig() { return cases.length ;  }
 	

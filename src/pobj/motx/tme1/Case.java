@@ -1,5 +1,8 @@
 package pobj.motx.tme1;
 
+/**
+ * 
+ */
 public class Case {
 	private int lig ;
 	private int col ; 
