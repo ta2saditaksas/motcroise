@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import pobj.motx.tme1.Emplacement;
-import pobj.motx.tme1.Grille;
 import pobj.motx.tme1.Case; 
 
 
@@ -64,15 +63,15 @@ public class GrillePotentiel {
 	}
 	
 	
-	@Override 
-	public String toString() {
+	
+	/*public String toString() {
 		StringBuilder s = new StringBuilder("grille potentirl : \n");
 		for (int i = 0; i < motsPot.size(); i++) {
 			s.append(i).append(" : ").append(motsPot.get(i).size()).append( " mots \n") ; 
 		}
 		
 		return s ; 
-	}
+	}*/
 	
 	
 	/**
@@ -81,6 +80,7 @@ public class GrillePotentiel {
 	 * @param soluce
 	 * @return
 	 */
+	
 	public GrillePotentiel fixer(int m, String soluce) {
 		
 		// fixer le mot soluce dans l'emplacement m de la grille actuelle
