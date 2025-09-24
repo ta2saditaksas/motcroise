@@ -80,22 +80,35 @@ public class Dictionnaire {
 		}
 	}
 	
+	
+	/**
+	 * supprime tous les mots qui n'i=ont pas de carac c en position i
+	 * @param c lettre imposee
+	 * @param i position dan sle mot
+	 * @return le nombre de mots supprimes
+	 */
 	public int filtreParLettre(char c, int i) {
 	    int avant = mots.size();
 	    mots.removeIf(s -> s.length() <= i || s.charAt(i) != c);
 	    return avant - mots.size();
 	}
 	
-	public static Dictionnaire loadDictionnaire(String path)  throws IOException {
-		Dictionnaire d = new Dictionnaire();
-		try (BufferedReader br = new BufferedReader(new FileReader(path))) {     // <-- 'br', pas 'b'
-            for (String line = br.readLine(); line != null; line = br.readLine()) {
-                String w = line.strip();
-                if (!w.isEmpty()) d.add(w);
-            }
-        } // br.close() peut aussi jeter IOException -> couvert par 'throws' sur la signature
-        return d;
-	}
 	
+	/**
+	 * charge un dictionnaire depuis un ficher texte
+	 * @param path cheimin du ficher a lire
+	 * @return un dictionnaire contenant tous les mots lus
+	 */
+	public static Dictionnaire loadDictionnaire(String path) {
+        Dictionnaire d = new Dictionnaire();
+        try (BufferedReader br = new BufferedReader(new FileReader(path))) {
+            for (String line = br.readLine(); line != null; line = br.readLine()) {
+                d.add(line);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return d;
+    }
 	
 }
