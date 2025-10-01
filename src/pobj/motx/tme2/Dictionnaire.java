@@ -1,5 +1,6 @@
 package pobj.motx.tme2;
 
+//import pobj.motx.tme2.EnsembleLettre;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
@@ -110,5 +111,38 @@ public class Dictionnaire {
         }
         return d;
     }
+	
+	/**tme3
+	 * parcourt tout les mots du dictionnire et collecte les lettres differentes qu'on a a la pos i
+	 * @param i
+	 * @return
+	 */
+	public EnsembleLettre charAt(int i) {
+		EnsembleLettre e = new EnsembleLettre();
+		if (mots.isEmpty()) return e ;
+		for (String c : mots) {
+			if (c.length()>i) e.add(c.charAt(i));
+		}
+		return e ;
+	}
+	
+	/**tme3
+	 * ne garde que les mots qui ont la lettre a la pos i et retourne le nomre de motq supprimés
+	 * @param e 
+	 * @param i
+	 * @return
+	 */
+	public int filtreParEnsemble(EnsembleLettre e , int i) {
+		int prec = mots.size();
+		List<String> cible = new ArrayList<>(mots.size());
+        for (String s : mots) {
+            if (s.length() > i && e.contains(s.charAt(i))) {
+                cible.add(s);
+            }
+        }
+        mots = cible;
+        return prec - mots.size();
+	}
+	
 	
 }
