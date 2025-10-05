@@ -7,8 +7,9 @@ public class EnsembleLettre {
 	
 	/** ajoute une lettre si elle n'est pas deja presnete da s la liste */
 	public void add(char c) {
-		if (!lettres.contains(c)) {}
-		lettres.add(c);
+		c= Character.toLowerCase(c); 
+		if (!lettres.contains(c)) {lettres.add(c);}
+		
 	}
 	
 	/** verifie si la lettre est dasn la liste */

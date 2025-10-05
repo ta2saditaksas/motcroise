@@ -35,8 +35,11 @@ public class CroixContrainte implements IContrainte{
 		
 		EnsembleLettre intersection = l1.intersect(l2) ;
 		
+		
+		
+        
 		//compter le nombre de mots supp total
-		int tot = 0 ;
+		/*int tot = 0 ;
 		if(l1.size() >intersection.size()) {
 			tot += d1.filtreParEnsemble(intersection, c1) ;
 		}
@@ -44,8 +47,18 @@ public class CroixContrainte implements IContrainte{
 		if(l2.size() >intersection.size()) {
 			tot += d2.filtreParEnsemble(intersection, c2) ;
 		}
-		
-		return tot ;
+		*/
+		 int nb = 0;
+		    nb += d1.filtreParEnsemble(intersection, c1);
+		    nb += d2.filtreParEnsemble(intersection, c2);
+
+		return nb ;
+	}
+	
+	public boolean equals(Object o) {
+	    if (!(o instanceof CroixContrainte)) return false;
+	    CroixContrainte cc = (CroixContrainte) o;
+	    return m1 == cc.m1 && c1 == cc.c1 && m2 == cc.m2 && c2 == cc.c2;
 	}
 }
 

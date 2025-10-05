@@ -89,4 +89,8 @@ public class GrillePotentiel {
 	    // creer une nouvelle GrillePotentiel basee sur cette nouvelle grille
 	    return new GrillePotentiel(g2, dicoComplet);
 	}
+	
+	public GrillePlaces getGrillePlaces() {return grille ;}
+	
+	public Dictionnaire getDicoComplet() {return dicoComplet ;}
 }

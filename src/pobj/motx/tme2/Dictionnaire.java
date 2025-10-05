@@ -23,10 +23,11 @@ public class Dictionnaire {
 	 */
 	public void add(String mot) {
 		mots.add(mot.toLowerCase());
+		
 	}
 
 	/**
-	 * Taille du dictionnaire, c'est à dire nombre de mots qu'il contient.
+	 * Taille du dictionnaire, c'est à dire nombre de mots qu'il contient
 	 * @return la taille
 	 */
 	public int size() {
@@ -34,8 +35,8 @@ public class Dictionnaire {
 	}
 	
 	/**
-	 * Accès au i-eme mot du dictionnaire.
-	 * @param i l'index du mot recherché, compris entre 0 et size-1.
+	 * acces au i-eme mot du dictionnaire
+	 * @param i l'index du mot recherche compris entre 0 et size-1.
 	 * @return le mot à cet index
 	 */
 	public String get(int i) {
@@ -90,7 +91,7 @@ public class Dictionnaire {
 	 */
 	public int filtreParLettre(char c, int i) {
 	    int avant = mots.size();
-	    mots.removeIf(s -> s.length() <= i || s.charAt(i) != c);
+	    mots.removeIf(s -> s.length() <= i || Character.toLowerCase(s.charAt(i)) != c);
 	    return avant - mots.size();
 	}
 	
@@ -101,15 +102,16 @@ public class Dictionnaire {
 	 * @return un dictionnaire contenant tous les mots lus
 	 */
 	public static Dictionnaire loadDictionnaire(String path) {
-        Dictionnaire d = new Dictionnaire();
-        try (BufferedReader br = new BufferedReader(new FileReader(path))) {
-            for (String line = br.readLine(); line != null; line = br.readLine()) {
-                d.add(line);
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        return d;
+		Dictionnaire d = new Dictionnaire();
+	    try (BufferedReader br = new BufferedReader(new FileReader(path))) {
+	        for (String line = br.readLine(); line != null; line = br.readLine()) {
+	            d.add(line); 
+	        }
+	    } catch (IOException e) {
+	        e.printStackTrace();
+	    }
+	    return d;
+
     }
 	
 	/**tme3
@@ -121,7 +123,7 @@ public class Dictionnaire {
 		EnsembleLettre e = new EnsembleLettre();
 		if (mots.isEmpty()) return e ;
 		for (String c : mots) {
-			if (c.length()>i) e.add(c.charAt(i));
+			if (c.length()>i) e.add(Character.toLowerCase(c.charAt(i)));
 		}
 		return e ;
 	}
@@ -136,13 +138,21 @@ public class Dictionnaire {
 		int prec = mots.size();
 		List<String> cible = new ArrayList<>(mots.size());
         for (String s : mots) {
-            if (s.length() > i && e.contains(s.charAt(i))) {
+            if (s.length() > i && e.contains(Character.toLowerCase(s.charAt(i)))) {
                 cible.add(s);
             }
         }
         mots = cible;
-        return prec - mots.size();
+        return (prec - mots.size());
 	}
 	
+	
+	/**
+	 * 
+	 * @return la liste complte des mots du dictionnaire
+	 */
+	public List<String> getMots() {
+	    return mots;
+	}
 	
 }

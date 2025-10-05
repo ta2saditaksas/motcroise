@@ -1,5 +1,5 @@
 package pobj.motx.tme3.test;
-
+import pobj.motx.tme3.csp.CSPSolver;
 import org.junit.jupiter.api.Test;
 
 import pobj.motx.tme1.Grille;
@@ -8,7 +8,7 @@ import pobj.motx.tme2.Dictionnaire;
 import pobj.motx.tme2.GrillePlaces;
 import pobj.motx.tme3.GrilleContrainte;
 import pobj.motx.tme3.adapt.MotX;
-import pobj.motx.tme3.csp.CSPSolverCorrige;
+
 import pobj.motx.tme3.csp.ICSP;
 
 public class GrilleSolverCorrigeTest {
@@ -27,7 +27,7 @@ public class GrilleSolverCorrigeTest {
 		// assertTrue(! gp.isDead());
 
 		ICSP problem = new MotX(gp);
-		CSPSolverCorrige solver = new CSPSolverCorrige();
+		CSPSolver solver = new CSPSolver();
 
 		// solver.setStrat(new StratFirst());
 		// solver.setStrat(new StratMin());
